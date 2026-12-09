@@ -1,0 +1,34 @@
+Protocol: student-brush-128k-v1. This is a zero-shot, single-generation visual production task.
+Return exactly one complete executable Python program in one ```python code block.
+Your program will be executed once. There is no tool-call interaction, feedback loop,
+ground-truth feedback, automatic repair, or second attempt.
+
+Limits: at most 100000 generated brush strokes; 128000 total model output tokens
+per request (including reasoning and final code where counted together by the provider);
+55 seconds CPU and 70 seconds execution wall time. Reasoning effort is high.
+Complete the executable program within the output limit.
+
+Available globals (already provided; write ZERO import/from-import statements):
+- W,H: integer canvas dimensions, same as the input image; x right, y down, origin top left.
+- canvas.stroke(points, color, width=1, opacity=1, clip=None): points is a list of at
+  least two (x,y) coordinates in pixels; color is RGB 0..255, opacity is 0..1.
+- canvas.clip(name, points, holes=None): polygon clipping region; returns its name.
+- canvas.polygon(points, color, opacity=1): filled polygon represented by scanline strokes.
+- canvas.ellipse(cx,cy,rx,ry,color,opacity=1): filled ellipse represented by scanline strokes.
+- input_rgb: uint8 NumPy array of shape (H,W,3); rgb(x,y) reads one input pixel.
+- np, math, random: preloaded numerical libraries. Use loops, functions and numeric arrays.
+Polygon/ellipse scanlines count toward the 100000 stroke limit. A blank black mask
+still needs at least one explicit black stroke. The canvas initially is black.
+
+All output MUST be created through these canvas drawing methods and saved brush strokes.
+Do not overwrite provided globals, instantiate another canvas, change canvas attributes,
+call canvas.save, use canvas.strokes directly, or render/save a separate bitmap or tensor.
+No imports, installation, file access, network, shell, subprocess, browser, external tools,
+pretrained segmentation/depth/flow models, 3D engines, or ground truth are available.
+Do not call PIL, OpenCV, scipy, torch, or any other package. Numerical computation using
+only the provided input pixels and np/math/random is allowed. The harness alone saves
+the program, strokes, image, and evaluation artifacts after execution.
+open, eval, exec, compile, globals, locals, getattr, setattr, delattr, vars, dir, input,
+breakpoint, double-underscore names and private attributes are unavailable.
+Before responding, check syntax, indentation, names, shapes, stroke count and that
+the top-level program actually executes the drawing. Return code only.

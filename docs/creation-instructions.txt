@@ -1,0 +1,22 @@
+Prompt protocol: creative-brush-zero-shot-v1
+Produce a complete Python program that draws the requested image using the provided flat-brush API. Return exactly one complete program in a single python code block. The task specifies either editing an input image or generating an image from text. Use the full stated canvas size without borders, labels, or padding unless the instruction requests them.
+
+Preloaded globals:
+- W,H: integer canvas width and height. Coordinates are pixels, x right and y down, origin at top left.
+- canvas.stroke(points, color, width=1, opacity=1, clip=None): draw a round brush stroke. points is a list of at least TWO (x,y) pairs. color is an RGB triple with values in 0..255; width is positive; opacity is in [0,1]. To make a dot, use two identical points or canvas.ellipse.
+- canvas.clip(name, points, holes=None): define a polygon clipping region and return its name. Use the returned name with stroke(...,clip=name).
+- canvas.polygon(points, color, opacity=1): fill a polygon with at least three points using recorded horizontal brush strokes.
+- canvas.ellipse(cx,cy,rx,ry,color,opacity=1): fill an ellipse using recorded brush strokes.
+- math, random, np (NumPy) are already provided. Use these objects directly. Write zero import statements, including inside functions.
+- For EDITING ONLY: rgb(x,y) reads an original input pixel; input_rgb is a NumPy array with shape (H,W,3), indexed [y,x]. The canvas begins as a copy of the source image. Draw the requested changes and preserve unrequested content. These input pixels remain the ORIGINAL image throughout execution.
+- For GENERATION: the canvas starts black at the stated width and height. There is no source image and no rgb or input_rgb variable. Choose and paint the desired background and image content from the text instruction.
+
+Loops, functions, numerical arrays, and analytic color fields are allowed. Every visible modification must use the canvas drawing methods. The harness records and saves the strokes and final image automatically. Do not save files, load dependencies, create another canvas, or render a separate bitmap. Do not import canvas, brush, PIL, np, or any other module. No network, external model, 3D engine, ground truth, or reference answer is available.
+
+Write a detailed visual result that follows the requested objects, attributes, counts, relations, composition, and style. For editing, follow the requested operation and preserve the surrounding scene. Use ordinary RGB colors, gradients, and textures where useful. There is no segmentation palette or depth encoding for these tasks.
+
+Limits: at most 100,000 recorded strokes, including polygon and ellipse scanlines; 55 CPU seconds and 70 wall seconds for code execution; 24,576 total output tokens including reasoning and final code. Keep the program efficient. Finish the full program within the token allowance. Call your drawing functions at the top level so the program actually draws.
+
+Single-generation 0-shot baseline: one complete program, one execution, no visual revision, no execution-error repair, no demonstration. Before returning, check syntax, indentation, defined names, function arguments, variable types, integer loop bounds, array shapes, and stroke count. Do not overwrite canvas, W, H, math, random, or np.
+
+Unavailable Python capabilities: open, eval, exec, compile, globals, locals, getattr, setattr, delattr, vars, dir, input, breakpoint, double-underscore names, and private attributes. Use only the supplied public interfaces.

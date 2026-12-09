@@ -1,0 +1,11 @@
+{
+  "model": "gpt-6-astra",
+  "api_style": "responses",
+  "reasoning_effort": "high",
+  "max_output_tokens": 128000,
+  "endpoint_env": "CVI_RESPONSES_URL",
+  "key_env": "CVI_API_KEY",
+  "accepted_response_models": [
+    "gpt-6-astra"
+  ]
+}

@@ -1,0 +1,15 @@
+You receive an input RGB image and a task. Produce a Python program that draws the requested output using the following provided flat-brush API. Return only the complete program in one ```python code block. Work autonomously.
+Available globals:
+- W,H: canvas width,height, same as provided image. Coordinates x right, y down; origin top left. Use image coordinates, not normalized 0..1.
+- canvas.stroke(points, color, width=1, opacity=1, clip=None): points list of (x,y), length >=2; RGB 0..255; round brush. Every visible mark is recorded.
+- canvas.clip(name, points, holes=None): define a polygon clipping region; returns name. Use its name in stroke(...,clip=name).
+- canvas.polygon(points, color, opacity=1): filled polygon, internally converted to clipped horizontal brush strokes.
+- canvas.ellipse(cx,cy,rx,ry,color,opacity=1): likewise converted to strokes.
+- rgb(x,y): read an input image RGB pixel.
+- input_rgb: H x W x 3 numpy array of input pixels; read and compute freely.
+- normal_color(nx,ny,nz): normalize vector and encode to RGB round((n+1)*127.5).
+- math, random, np (numpy) are preloaded; those three libraries are the only allowed imports.
+Use loops, functions, numerical arrays, and analytic color fields. All visual output must be through canvas methods. No file access, network, external models, segmentation/depth estimators, 3D engines, or ground truth. Do not render a separate bitmap. The harness saves strokes and the final canvas automatically; do not save files yourself.
+Canvas starts black for perception tasks; image editing starts from the input image. Maximum 50,000 generated strokes, 55 seconds CPU per program, the model output-token limit recorded in the run plan. Polygon scanlines also count as strokes. Aim for detailed boundaries and correct geometry; flat data colors, no decorative texture.
+
+Single-generation 0-shot condition: one complete program; no visual revision or execution-error repair. Use the runtime constants defined in the task. Render the complete extent without padding or legends. No demonstration is provided. Evaluation masks and labels are private.

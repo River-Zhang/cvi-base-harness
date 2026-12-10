@@ -6,7 +6,7 @@ Zhejiang University
 
 Can a multimodal language model write a program that draws a correct visual prediction? In the base harness, the model receives a task prompt and its input images. It returns Python code that uses NumPy and four drawing primitives. A fixed renderer executes the strokes and the evaluator scores the resulting pixels or flow field.
 
-[Project page](https://river-zhang.github.io/code-native-visual-intelligence/) · [CVI-Bench on Hugging Face](https://huggingface.co/datasets/RiverZ/CVI-Bench) · [Scoring protocol](docs/protocol.md)
+[Paper on arXiv](https://arxiv.org/abs/2612.14575) · [Project page](https://river-zhang.github.io/code-native-visual-intelligence/) · [CVI-Bench on Hugging Face](https://huggingface.co/datasets/RiverZ/CVI-Bench) · [Scoring protocol](docs/protocol.md)
 
 [![Figure 2. Three examples trace visual evidence through a drawing program to a segmentation mask, optical flow field and depth map.](assets/figure-2.png)](assets/figure-2.png)
 
@@ -96,6 +96,9 @@ The original software is available under the [MIT License](LICENSE). The [datase
   title = {Code-Native Visual Intelligence},
   author = {Zhang, Zechuan and Liu, Anmin and Zheng, Xinyu and Yang, Zongxin and Yang, Yi},
   year = {2026},
-  url = {https://river-zhang.github.io/code-native-visual-intelligence/}
+  eprint = {2612.14575},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.14575}
 }
 ```

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="157" height="36" viewBox="0 0 157 36" role="img" aria-label="Scoring protocol">
+  <rect x="0.5" y="0.5" width="156" height="35" rx="8" fill="#F0F2F5" stroke="#D5DCE5"/>
+  <g transform="translate(12 8) scale(.8333)" color="#39475B"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M9.5 11.5h5M9.5 15.5h5"/></g></g>
+  <text x="42" y="18" dominant-baseline="central" fill="#39475B" font-family="Arial, sans-serif" font-size="13" font-weight="700">Scoring protocol</text>
+</svg>

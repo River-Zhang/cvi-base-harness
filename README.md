@@ -1,12 +1,19 @@
-# Code-Native Visual Intelligence
+<h1 align="center">Code-Native Visual Intelligence</h1>
 
-**Operationalizing Visual Knowledge through Executable Programs**<br>
-Zechuan Zhang · Anmin Liu · Xinyu Zheng · Zongxin Yang · Yi Yang<br>
-Zhejiang University
+<p align="center">
+  <strong>Operationalizing Visual Knowledge through Executable Programs</strong><br>
+  Zechuan Zhang · Anmin Liu · Xinyu Zheng · Zongxin Yang · Yi Yang<br>
+  Zhejiang University
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.14575"><img alt="arXiv paper 2612.14575" src="assets/badges/arxiv.svg" width="131" height="36"></a>
+  <a href="https://huggingface.co/datasets/RiverZ/CVI-Bench"><img alt="CVI-Bench on Hugging Face" src="assets/badges/hugging-face.svg" width="151" height="36"></a>
+  <a href="https://river-zhang.github.io/code-native-visual-intelligence/"><img alt="CVI project page" src="assets/badges/project.svg" width="144" height="36"></a>
+  <a href="docs/protocol.md"><img alt="CVI scoring protocol" src="assets/badges/protocol.svg" width="157" height="36"></a>
+</p>
 
 Can a multimodal language model write a program that draws a correct visual prediction? In the base harness, the model receives a task prompt and its input images. It returns Python code that uses NumPy and four drawing primitives. A fixed renderer executes the strokes and the evaluator scores the resulting pixels or flow field.
-
-[Paper on arXiv](https://arxiv.org/abs/2612.14575) · [Project page](https://river-zhang.github.io/code-native-visual-intelligence/) · [CVI-Bench on Hugging Face](https://huggingface.co/datasets/RiverZ/CVI-Bench) · [Scoring protocol](docs/protocol.md)
 
 [![Figure 2. Three examples trace visual evidence through a drawing program to a segmentation mask, optical flow field and depth map.](assets/figure-2.png)](assets/figure-2.png)
 
